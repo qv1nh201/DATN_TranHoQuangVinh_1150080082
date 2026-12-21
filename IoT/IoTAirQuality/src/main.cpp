@@ -249,12 +249,11 @@ void loop() {
     float temperature = dht.readTemperature();
 
     if (isnan(humidity) || isnan(temperature)) {
-      Serial.println("⚠️ Loi doc DHT22, dung gia tri cu");
-      humidity    = lastHum;
-      temperature = lastTemp;
+        humidity = lastHum;
+        temperature = lastTemp;
     } else {
-      lastHum  = humidity;
-      lastTemp = temperature;
+        lastHum = humidity;
+        lastTemp = temperature;
     }
     tempLevel = levelWithHysteresis(temperature, TEMP_WARN, TEMP_DANGER, tempLevel);
 
