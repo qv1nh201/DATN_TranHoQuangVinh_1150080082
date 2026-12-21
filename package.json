@@ -13,7 +13,8 @@
     "telegram:test": "node --env-file-if-exists=.env telegram.js",
     "ai:train": "node --env-file-if-exists=.env db/ai-train.js",
     "tunnel": "..\\tools\\cloudflared.exe tunnel --no-autoupdate --config ..\\tools\\cloudflared-iaq.yml run",
-    "test": "node --test"
+    "test": "node --test test/assistant.test.js test/datafile.test.js test/evaluation.test.js test/features.test.js test/notify.test.js test/sensors.test.js",
+    "test:all": "node --test"
   },
   "keywords": [],
   "author": "",
