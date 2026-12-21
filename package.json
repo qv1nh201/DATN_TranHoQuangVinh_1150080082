@@ -1,0 +1,29 @@
+{
+  "name": "code",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "db:init": "node --env-file-if-exists=.env db/init.js",
+    "db:query": "node --env-file-if-exists=.env db/query.js",
+    "db:migrate-pg": "node --env-file-if-exists=.env db/migrate-from-pg.js",
+    "calibrate": "node --env-file-if-exists=.env db/calibrate.js",
+    "evaluate": "node --env-file-if-exists=.env db/evaluate.js",
+    "telegram:test": "node --env-file-if-exists=.env telegram.js",
+    "ai:train": "node --env-file-if-exists=.env db/ai-train.js",
+    "tunnel": "..\\tools\\cloudflared.exe tunnel --no-autoupdate --config ..\\tools\\cloudflared-iaq.yml run",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "3.7.0",
+    "cors": "^2.8.6",
+    "exceljs": "4.4.0",
+    "express": "^5.3.0",
+    "mssql": "12.7.12",
+    "pg": "^8.23.1"
+  }
+}

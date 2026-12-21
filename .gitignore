@@ -1,0 +1,16 @@
+# Bí mật — không bao giờ commit
+.env
+.env.*
+!.env.example
+!env.example
+*.pem
+*.key
+secrets/
+IoT/**/include/secrets.h
+
+# Phụ thuộc và bản build
+node_modules/
+IoT/**/.pio/
+
+# Cấu hình cá nhân của Claude Code (settings.json, skills, hooks vẫn được commit)
+.claude/settings.local.json

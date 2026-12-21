@@ -1,0 +1,67 @@
+Node.js v24.24.0 | SQL và Telegram mô phỏng trong test API
+✔ trợ lý: gọi hàm get_latest rồi trả lời; gửi kết quả hàm đúng id, giữ nguyên tin của mô hình (21.141072ms)
+✔ trợ lý: hàm lỗi -> response.error, hội thoại cũ được làm sạch, câu hỏi trống bị chặn (1.645705ms)
+✔ trợ lý: bị chặn vì an toàn thì trả lời lịch sự; không có khóa thì 503 (0.862432ms)
+✔ trợ lý: quá tải 503 -> chuyển ngay mô hình dự phòng và tạm bỏ qua mô hình lỗi; lỗi khóa thì báo ngay (2.861166ms)
+✔ trợ lý: mỗi lần gọi có giới hạn thời gian; bị treo (AbortError) thì chuyển mô hình khác (1.203039ms)
+✔ trợ lý: Gemini quá tải hết -> chuyển sang Groq, gọi hàm đúng định dạng OpenAI rồi trả lời (2.699038ms)
+✔ trợ lý: chỉ có Groq thì dùng thẳng Groq; Groq lỗi 429 thì báo đúng mã (1.704475ms)
+✔ trợ lý: mọi hàm đều chỉ đọc và có schema (0.196075ms)
+✔ Thời gian: chuyển qua lại giờ Việt Nam (3.291083ms)
+✔ CSV: có BOM, tiêu đề tiếng Việt, xuất ra rồi nhập lại đúng (5.427321ms)
+✔ Excel: xuất ra rồi nhập lại giữ đúng giờ Việt Nam và giá trị (85.780346ms)
+✔ Excel: thời gian có phần nghìn giây vẫn về đúng giây như CSV (110.51775ms)
+✔ Nhập: báo lỗi từng dòng, nhận dấu ";" và dấu phẩy thập phân (1.327879ms)
+✔ Nhập: thiếu cột bắt buộc thì từ chối cả file (0.561445ms)
+✔ CSV: ô có dấu phẩy, dấu ngoặc kép được bọc đúng (0.520793ms)
+✔ Tách đợt chạy: ngắt quá 10 phút thì là đợt mới (1.48685ms)
+✔ Truyền dữ liệu: tỉ lệ nhận, mất gói, gián đoạn (1.114665ms)
+✔ Nhiễu: độ lệch chuẩn trong từng phút, bỏ mẫu làm nóng và mẫu DHT22 lỗi (0.413756ms)
+✔ Sức khỏe cảm biến: đếm lỗi DHT22, số lần làm nóng, bão hòa ADC (0.286021ms)
+✔ Phân bố IAQ: đủ 6 mức theo thứ tự, tổng 100 % (0.427734ms)
+✔ luật vật lý: 0 mV là hở mạch, CO2 > 40.000 ppm là vượt dải; lúc làm nóng thì bỏ qua (1.261406ms)
+✔ Isolation Forest: số đo bình thường có điểm dưới ngưỡng, số đo lạ có điểm cao hơn (18.410789ms)
+✔ gas thật (chỉ MQ-2 tăng) -> gas_event, KHÔNG phải lỗi, không bỏ cảnh báo (0.722142ms)
+✔ hai cảm biến nhảy ngược chiều cùng lúc -> nhiễu điện (0.733546ms)
+✔ số đo lỗi không lọt vào cửa sổ nền (0.588816ms)
+✔ huấn luyện lặp lại được (cùng seed -> cùng ngưỡng) (30.308616ms)
+✔ đăng nhập: đúng mật khẩu, phiên ký HMAC, hết hạn sau 12 giờ, sửa chữ ký thì hỏng (1.679397ms)
+✔ đăng nhập: chặn API chưa đăng nhập (401), chuyển trang về /login, miễn POST sensor-data (0.720772ms)
+✔ không đặt APP_PASSWORD -> tắt đăng nhập (0.312106ms)
+✔ ngưỡng: chặn giá trị ngoài giới hạn và nguy hiểm <= cảnh báo (1.471062ms)
+✔ giờ yên lặng qua nửa đêm (giờ VN) (0.52923ms)
+✔ tắt Telegram vẫn gửi gas NGUY HIỂM; ngưỡng tùy chỉnh đè ngưỡng chuẩn (0.379158ms)
+✔ notifier tôn trọng bộ lọc allow và kèm ghi chú AI (29.387293ms)
+✔ báo cáo: khoảng ngày giờ VN (0.429095ms)
+✔ Cảnh báo cùng chỉ số, cùng mức: tối đa 1 tin / 10 phút (43.124447ms)
+✔ Gas mức nguy hiểm luôn gửi ngay, không áp dụng giới hạn 10 phút (1.711546ms)
+✔ Tin hết cảnh báo chỉ gửi khi đã từng báo chỉ số đó (1.221094ms)
+✔ Mất kết nối sau 60 s không có dữ liệu, báo kết nối lại khi có dữ liệu (3.740057ms)
+✔ Lỗi khi gửi tin không làm hỏng luồng xử lý (1.365028ms)
+✔ DHT22 không đọc được: chấp nhận hai null, từ chối lỗi một trường hoặc thiếu MQ (2.001107ms)
+✔ Mất MQ-2 vẫn xét CO2, mất MQ-135 giữ mức cũ (0.33589ms)
+✔ CO2 ngoài phạm vi vẫn được chuyển đến bước xét cảnh báo (0.113738ms)
+✔ Hysteresis trên hai biên 810 và 1620 (0.497229ms)
+✔ Dashboard ưu tiên trạng thái server và vẫn tính mức cho demo (1.536596ms)
+✔ API thật trên localhost, SQL và Telegram giả lập: giữ mức nhiệt khi DHT mất, chỉ cập nhật sau commit (777.015789ms)
+✔ Rs/RL từ điện áp ADC (1.054196ms)
+✔ Hiệu chuẩn MQ-135: tại không khí sạch phải cho đúng CO2 ngoài trời (0.2087ms)
+✔ Hiệu chuẩn MQ-2: không khí sạch cho LPG rất thấp, Rs giảm thì ppm tăng (0.205197ms)
+✔ Chỉ số IAQ theo các mốc CO2 (0.435717ms)
+✔ Mức cảnh báo theo ngưỡng (0.211551ms)
+✔ derive: chưa hiệu chuẩn hoặc thiếu mV thì không bịa số (0.456627ms)
+✔ Vùng trễ 10 %: không ghi cảnh báo lặp khi CO2 dao động quanh ngưỡng (0.251171ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1015.688934
+PlatformIO • esp32-c3-devkitm-1 • secrets.example.h
+|-- DHT sensor library @ 1.4.7
+|-- Adafruit Unified Sensor @ 1.2.0
+RAM:   [=         ]  12.4% (used 40620 bytes from 327680 bytes)
+Flash: [=======   ]  73.9% (used 968556 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 1.94 seconds =========================
